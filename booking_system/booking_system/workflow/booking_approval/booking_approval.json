@@ -1,0 +1,64 @@
+{
+  "doctype": "Workflow",
+  "name": "Booking Approval",
+  "document_type": "Service Booking",
+  "workflow_state_field": "status",
+  "is_active": 1,
+  "send_email_alert": 0,
+  "states": [
+    {
+      "state": "Pending",
+      "doc_status": "0",
+      "allow_edit": "Booking Manager",
+      "is_optional_state": 0
+    },
+    {
+      "state": "Accepted",
+      "doc_status": "0",
+      "allow_edit": "Service Provider User",
+      "is_optional_state": 0
+    },
+    {
+      "state": "Completed",
+      "doc_status": "1",
+      "allow_edit": "Booking Manager",
+      "is_optional_state": 0
+    },
+    {
+      "state": "Cancelled",
+      "doc_status": "2",
+      "allow_edit": "Booking Manager",
+      "is_optional_state": 0
+    }
+  ],
+  "transitions": [
+    {
+      "state": "Pending",
+      "action": "Accept",
+      "next_state": "Accepted",
+      "allowed": "Service Provider User",
+      "condition": null
+    },
+    {
+      "state": "Pending",
+      "action": "Cancel",
+      "next_state": "Cancelled",
+      "allowed": "Booking Manager",
+      "condition": null
+    },
+    {
+      "state": "Accepted",
+      "action": "Complete",
+      "next_state": "Completed",
+      "allowed": "Service Provider User",
+      "condition": null
+    },
+    {
+      "state": "Accepted",
+      "action": "Cancel",
+      "next_state": "Cancelled",
+      "allowed": "Booking Manager",
+      "condition": null
+    }
+  ]
+}

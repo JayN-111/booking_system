@@ -137,13 +137,16 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	# "*": {
+	# 	"on_update": "method",
+	# 	"on_cancel": "method",
+	# 	"on_trash": "method"
+	# }
+    # "Service Booking": {
+    #     "after_insert": "booking_system.booking_system.doctype.service_booking.service_booking.after_insert_handler"
+    # }
+}
 
 # Scheduled Tasks
 # ---------------
@@ -242,3 +245,17 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+fixtures = [
+    {
+        "dt": "Workflow",
+        "filters": [["name", "=", "Booking Approval"]]
+    },
+    {
+        "dt": "Role",
+        "filters": [["name", "in", ["Booking Manager", "Service Provider User"]]]
+    }
+]
+
+jinja = {
+    "methods": ["booking_system.utils.calculate_distance"]
+}
